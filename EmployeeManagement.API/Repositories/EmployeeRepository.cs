@@ -2,7 +2,7 @@ using EmployeeManagement.API.Models;
 
 namespace EmployeeManagement.API.Repositories
 {
-    public class EmployeeRepository
+    public class EmployeeRepository : IEmployeeRepository
     {
         private readonly List<Employee> _employees = new();
 

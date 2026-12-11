@@ -1,5 +1,6 @@
 using EmployeeManagement.API.Models;
 using EmployeeManagement.API.Services;
+using EmployeeManagement.API.Repositories;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EmployeeManagement.Controllers
@@ -9,11 +10,13 @@ namespace EmployeeManagement.Controllers
     [Route("api/[controller]")]
     public class EmployeeController : ControllerBase
     {
+		
+		private readonly EmployeeService _employeeService = new EmployeeService(new InMemoryEmployeeRepository());
+		
         [HttpPost]
         public IActionResult AddEmployee([FromBody] Employee employee)
         {
-            var employeeService = new EmployeeService();
-            employeeService.AddEmployee(employee);
+            _employeeService.AddEmployee(employee);
             return Ok();
         }
 
@@ -21,15 +24,13 @@ namespace EmployeeManagement.Controllers
         [HttpGet]
 		public IActionResult GetAllEmployees()
 		{
-			var employeeService = new EmployeeService();
-			return Ok(employeeService.GetAllEmployees());
+			return Ok(_employeeService.GetAllEmployees());
 		}
 		
 		[HttpGet("{id}")]
 		public IActionResult GetEmployeeById(int id)
 		{
-			var employeeService = new EmployeeService();
-			var employee = employeeService.GetEmployeeById(id);
+			var employee = _employeeService.GetEmployeeById(id);
 
             if(employee == null)
             {

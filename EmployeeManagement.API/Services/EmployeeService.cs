@@ -1,15 +1,16 @@
 using EmployeeManagement.API.Models;
 using EmployeeManagement.API.Repositories;
 
+
 namespace EmployeeManagement.API.Services
 {
     public class EmployeeService
     {
-        private readonly EmployeeRepository _employeeRepository;
+        private readonly IEmployeeRepository _employeeRepository;
 
-        public EmployeeService()
+        public EmployeeService(IEmployeeRepository employeeRepository)
         {
-            _employeeRepository = new EmployeeRepository();
+            _employeeRepository = employeeRepository;
         }
 
         public void AddEmployee(Employee employee)

@@ -8,10 +8,20 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+builder.Services.AddScoped<IEmployeeRepository, InMemoryEmployeeRepository>();
 builder.Services.AddScoped<EmployeeService>();
+
+builder.Services.AddScoped<INotificationService, SMSNotificationService>();
+builder.Services.AddScoped<INotificationService, EmailNotificationService>();
+
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+// foreach(var descriptor in builder.Services)
+// {
+// 	Console.WriteLine($"Service Type: {descriptor.ServiceType.Name}\nImplementation Type: {descriptor.ImplementationType?.Name}\nLife Time: {descriptor.Lifetime}\n");
+// }
 
 var app = builder.Build();
 

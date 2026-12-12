@@ -11,7 +11,12 @@ namespace EmployeeManagement.Controllers
     public class EmployeeController : ControllerBase
     {
 		
-		private readonly EmployeeService _employeeService = new EmployeeService(new InMemoryEmployeeRepository());
+		private readonly EmployeeService _employeeService;
+		
+		public EmployeeController(EmployeeService employeeService) 
+		{
+			_employeeService = employeeService;
+		}
 		
         [HttpPost]
         public IActionResult AddEmployee([FromBody] Employee employee)

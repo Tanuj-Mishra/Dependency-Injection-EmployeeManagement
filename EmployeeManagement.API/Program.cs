@@ -14,6 +14,7 @@ builder.Services.AddScoped<EmployeeService>();
 builder.Services.AddScoped<INotificationService, SMSNotificationService>();
 builder.Services.AddScoped<INotificationService, EmailNotificationService>();
 
+builder.Services.AddSingleton<LifeTimeDemoService>();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();

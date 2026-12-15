@@ -16,8 +16,14 @@ builder.Services.AddScoped<INotificationService, EmailNotificationService>();
 
 builder.Services.AddSingleton<LifeTimeDemoService>();
 
+builder.Services.AddScoped<RequestContextService>();
+builder.Services.AddScoped<ApplicationService>();
+builder.Services.AddScoped<DisposableService>();
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+
 
 // foreach(var descriptor in builder.Services)
 // {
@@ -25,6 +31,17 @@ builder.Services.AddOpenApi();
 // }
 
 var app = builder.Build();
+
+using(var scope1 = app.Services.CreateScope())
+{
+	var service1 = scope1.ServiceProvider.GetRequiredService<RequestContextService>();
+	Console.WriteLine($"Scope 1: {service1.InstanceId}");
+}
+using(var scope2 = app.Services.CreateScope())
+{
+	var service2 = scope2.ServiceProvider.GetRequiredService<RequestContextService>();
+	Console.WriteLine($"Scope 2: {service2.InstanceId}");
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

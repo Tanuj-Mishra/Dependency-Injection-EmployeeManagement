@@ -2,6 +2,6 @@ namespace EmployeeManagement.API.Services
 {
 	public class RequestContextService
 	{
-		public Guid InstanceId = Guid.NewGuid();
+		private Guid InstanceId {get;}= Guid.NewGuid();
 	}
 }

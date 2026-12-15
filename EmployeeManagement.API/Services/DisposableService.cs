@@ -2,7 +2,7 @@ namespace EmployeeManagement.API.Services
 {
 	public class DisposableService : IDisposable
 	{
-		public Guid InstanceId = Guid.NewGuid();
+		private Guid InstanceId {get;} = Guid.NewGuid();
 		
 		public void Dispose()
 		{
